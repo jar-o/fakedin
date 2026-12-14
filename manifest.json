@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn AI Profile Photo Check",
+  "version": "0.1.0",
+  "description": "Checks the LinkedIn profile photo with the ZeroGPT AI image detector and shows an AI-likelihood badge.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.zerogpt.com/*",
+    "https://media.licdn.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["img/ai_likelihood_icons_pngs/*.png"],
+      "matches": ["https://www.linkedin.com/*"]
+    }
+  ],
+  "icons": {
+    "128": "img/ai_likelihood_icons_pngs/ai-likelihood-0-20-green.png"
+  }
+}

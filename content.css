@@ -1,0 +1,44 @@
+.aipf-badge {
+  position: absolute;
+  z-index: 10;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+  pointer-events: auto;
+}
+
+.aipf-badge img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+}
+
+.aipf-badge .aipf-label {
+  font: 600 10px/1.2 -apple-system, system-ui, sans-serif;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  padding: 0 4px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.aipf-badge[data-state="loading"] .aipf-label,
+.aipf-badge[data-state="error"] .aipf-label {
+  margin: 0;
+  width: 70%;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22%;
+  font-size: 12px;
+}
+
+.aipf-badge[data-state="error"] .aipf-label {
+  background: rgba(120, 120, 120, 0.85);
+}
